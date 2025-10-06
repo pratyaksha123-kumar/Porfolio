@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --dark: #1e1e2c;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+            --error: #ef4444;
+            --border-radius: 8px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {margin:0;padding:0;box-sizing:border-box;}
+        html {scroll-behavior:smooth;}
+        body {
+            font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+            line-height:1.6;
+            color:var(--dark);
+            background-color:var(--light);
+            overflow-x:hidden;
+        }
+
+        section {padding:5rem 1rem; max-width:1200px; margin:0 auto;}
+        h2 {font-size:2.5rem; margin-bottom:3rem; position:relative; display:inline-block;}
+        h2::after {content:''; position:absolute; bottom:-10px; left:0; width:60%; height:4px; background:var(--primary); border-radius:2px;}
+        h3 {font-size:1.5rem; margin-bottom:1rem;}
+        p {color:var(--gray); margin-bottom:1.5rem;}
+        a {text-decoration:none; color:var(--primary); transition:var(--transition);}
+        button {cursor:pointer; border:none; outline:none; transition:var(--transition);}
+        img {max-width:100%; height:auto; display:block;}
+        .container {width:100%; max-width:1200px; margin:0 auto; padding:0 1rem;}
+        .btn {display:inline-block; padding:0.8rem 1.8rem; background:var(--primary); color:white; border-radius:var(--border-radius); font-weight:600; box-shadow:var(--shadow-sm);}
+        .btn:hover {background:var(--secondary); transform:translateY(-2px); box-shadow:var(--shadow-md);}
+        .btn-outline {background:transparent; border:2px solid var(--primary); color:var(--primary);}
+        .btn-outline:hover {background:var(--primary); color:white;}
+        .section-title{text-align:center;margin-bottom:4rem;}
+        .section-title h2{display:inline-block;}
+        header {position:fixed; top:0; left:0; width:100%; z-index:100; background-color:rgba(255,255,255,0.95); box-shadow:var(--shadow-sm); transition:var(--transition);}
+        header.scrolled {background-color:rgba(255,255,255,0.98); box-shadow:var(--shadow-md);}
+        nav {display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem;}
+        .logo {font-size:1.5rem; font-weight:700; color:var(--primary);}
+        .nav-links {display:flex; gap:2rem;}
+        .nav-links a {color:var(--dark); font-weight:500; position:relative;}
+        .nav-links a::after {content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:var(--primary); transition:var(--transition);}
+        .nav-links a:hover::after {width:100%;}
+        .hamburger {display:none; cursor:pointer; background:none; border:none; font-size:1.5rem; color:var(--dark);}
+        .hero {min-height:100vh; display:flex; align-items:center; padding-top:5rem; position:relative; overflow:hidden;}
+        .hero::before {content:''; position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(135deg,rgba(37,99,235,0.1)0%,rgba(255,255,255,0)100%); z-index:-1;}
+        .hero-content {display:flex; flex-direction:column; gap:1.5rem; width:50%;}
+        .hero-image {width:500px; height:500px; border-radius:50%; overflow:hidden; border:8px solid rgba(37,99,235,0.2); box-shadow:var(--shadow-lg);}
+        .hero-image img {width:100%; height:100%; object-fit:cover;}
+        .hero-heading {font-size:3.5rem; line-height:1.2;}
+        .hero-heading span {color:var(--primary);}
+        .hero-subheading {font-size:1.2rem; color:var(--gray); max-width:80%;}
+        .hero-cta {display:flex; gap:1rem;}
+        .social-links {display:flex; gap:1rem; margin-top:1rem;}
+        .social-links a {width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--light); color:var(--primary); box-shadow:var(--shadow-sm);}
+        .social-links a:hover {background:var(--primary); color:white;}
+        .about-content {display:flex; gap:3rem; align-items:center;}
+        .about-text {flex:1;}
+        .about-image {flex:1; border-radius:var(--border-radius); overflow:hidden; box-shadow:var(--shadow-lg);}
+        .skills-list {display:flex; flex-wrap:wrap; gap:1rem; margin-top:2rem;}
+        .skill-item {padding:0.5rem 1rem; background:var(--light); border-radius:20px; font-size:0.9rem; box-shadow:var(--shadow-sm); border:1px solid rgba(37,99,235,0.1);}
+        .projects-grid {display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:2rem;}
+        .project-card {background:white; border-radius:var(--border-radius); overflow:hidden; box-shadow:var(--shadow-sm); transition:var(--transition);}
+        .project-card:hover {transform:translateY(-10px); box-shadow:var(--shadow-lg);}
+        .project-image {height:200px; overflow:hidden;}
+        .project-image img {width:100%; height:100%; object-fit:cover; transition:var(--transition);}
+        .project-card:hover .project-image img {transform:scale(1.05);}
+        .project-info {padding:1.5rem;}
+        .project-tags {display:flex; flex-wrap:wrap; gap:0.5rem; margin:1rem 0;}
+        .project-tag {padding:0.3rem 0.8rem; background:rgba(37,99,235,0.1); color:var(--primary); border-radius:20px; font-size:0.8rem; font-weight:500;}
+        footer {background:var(--dark); color:white; padding:3rem 0; text-align:center;}
+        .copyright {color:rgba(255,255,255,0.7); font-size:0.9rem;}
+
+        /* Contact section styling */
+        #contact {background:#e0f2fe;}
+        #contact a {color:var(--primary); font-weight:500;}
+        #contact a:hover {text-decoration:underline;}
+        .contact-content p {margin:0.8rem 0; font-size:1.1rem;}
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">Portfolio</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="hamburger"><i class="fas fa-bars"></i></button>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content fade-in delay-1">
+                <h1 class="hero-heading">Hi, I'm <span>Pratyaksha Kumar</span></h1>
+                <p class="hero-subheading">Aspiring Cybersecurity & Full Stack Developer passionate about secure digital solutions</p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn">View Projects</a>
+                    <a href="#contact" class="btn btn-outline">Contact Me</a>
+                </div>
+                <div class="social-links">
+                    <a href="https://github.com/pratyaksha123-kumar"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/pratyaksha-kumar-26b4ab348"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title fade-in"><h2>About Me</h2></div>
+            <div class="about-content fade-in delay-1">
+                <div class="about-text">
+                    <h3>Cybersecurity & Full Stack Developer</h3>
+                    <p>I'm a BCA student with a passion for cybersecurity, ethical hacking, and secure software development. I’ve gained practical experience through virtual internships and self-built labs.</p>
+                    <div class="skills-list">
+                        <span class="skill-item">HTML5</span>
+                        <span class="skill-item">CSS3</span>
+                        <span class="skill-item">JavaScript</span>
+                        <span class="skill-item">Python</span>
+                        <span class="skill-item">Java</span>
+                        <span class="skill-item">C</span>
+                        <span class="skill-item">Bash</span>
+                        <span class="skill-item">Django</span>
+                        <span class="skill-item">MySQL</span>
+                        <span class="skill-item">AWS</span>
+                        <span class="skill-item">Kali Linux</span>
+                        <span class="skill-item">Nmap</span>
+                        <span class="skill-item">Metasploit</span>
+                        <span class="skill-item">Wireshark</span>
+                        <span class="skill-item">Burp Suite</span>
+                        <span class="skill-item">Nikto</span>
+                        <span class="skill-item">OWASP Top 10</span>
+                        <span class="skill-item">Risk Assessment</span>
+                        <span class="skill-item">Vulnerability Testing</span>
+                    </div>
+                </div>
+                <div class="about-image fade-in delay-2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/31f7e998-ffbb-4bc2-9df8-8d165a8d6fd4.png" alt="Developer Photo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" style="background:#f1f5f9;">
+        <div class="container">
+            <div class="section-title fade-in"><h2>My Projects</h2></div>
+            <div class="projects-grid">
+                <div class="project-card fade-in delay-1">
+                    <div class="project-image">
+                        <img src="https://cdn-icons-png.flaticon.com/512/825/825531.png" alt="Kali Linux Lab">
+                    </div>
+                    <div class="project-info">
+                        <h3>Kali Linux Lab</h3>
+                        <p>Built a virtual cybersecurity lab using Kali Linux and vulnerable VMs to practice reconnaissance (Nmap), exploitation (Metasploit), and traffic analysis (Wireshark).</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Kali Linux</span>
+                            <span class="project-tag">Nmap</span>
+                            <span class="project-tag">Metasploit</span>
+                            <span class="project-tag">Wireshark</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in delay-2">
+                    <div class="project-image">
+                        <img src="https://cdn-icons-png.flaticon.com/512/4228/4228934.png" alt="Mini Bank System">
+                    </div>
+                    <div class="project-info">
+                        <h3>Mini Bank System</h3>
+                        <p>Developed a secure web application implementing core banking features with input validation and protection against SQL injection and XSS.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML</span>
+                            <span class="project-tag">CSS</span>
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">SQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in delay-3">
+                    <div class="project-image">
+                        <img src="https://cdn-icons-png.flaticon.com/512/4211/4211692.png" alt="Portfolio Website">
+                    </div>
+                    <div class="project-info">
+                        <h3>Portfolio Website</h3>
+                        <p>Built a responsive personal portfolio documenting cybersecurity labs and projects with HTTPS and secure form handling.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML</span>
+                            <span class="project-tag">CSS</span>
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">Security</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Contact Me</h2>
+            </div>
+            <div class="contact-content fade-in delay-1" style="text-align:center;">
+                <p>Feel free to reach out to me for collaborations, internships, or projects!</p>
+                <p><strong>Email:</strong> <a href="mailto:pratyakshxxx@gmail.com">pratyakshxxx@gmail.com</a></p>
+                <div class="social-links" style="justify-content:center; margin-top:1rem;">
+                    <a href="https://github.com/pratyaksha123-kumar" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/pratyaksha-kumar-26b4ab348" target="_blank"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
